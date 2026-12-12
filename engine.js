@@ -95,9 +95,9 @@ class Positie{
     if(st.length===1&&'NBnb'.includes(st[0]))return true;
     return false;
   }
-  san(z,alle){ // notatie zoals e4, Pf3, Lxe5 ... (Nederlandse letters)
+  san(z,alle,NL){ // notatie zoals e4, Pf3, Lxe5 ... (letters per taal)
     const [van,naar,promo]=z,p=this.b[van],t=p.toUpperCase(),slag=this.b[naar]!==LEEG||(t==='P'&&naar===this.ep);
-    const NL={N:'P',B:'L',R:'T',Q:'D',K:'K'};
+    NL=NL||{N:'P',B:'L',R:'T',Q:'D',K:'K'};
     let s='';
     if(t==='K'&&Math.abs(naar-van)===2)s=naar%10===7?'O-O':'O-O-O';
     else if(t==='P'){s=(slag?naam(van)[0]+'x':'')+naam(naar)+(promo?'='+NL[promo.toUpperCase()]:'')}
@@ -157,7 +157,8 @@ class Brein{
   }
   denk(pos,ms,maxDiepte=20,ruis=0){
     this.einde=Date.now()+ms;this.stop=false;this.knopen=0;
-    let alle=pos.legaal(),beste=alle[0],diepte=0;
+    let alle=pos.legaal(),beste=alle[0],diepte=0,score=0;
+    if(!alle.length)return {zet:null,diepte:0,knopen:0,score:pos.inSchaak()?-MAT:0};
     for(let d=1;d<=maxDiepte;d++){
       let a=-Infinity,best=null;
       for(const z of orden(pos,alle,beste)){
@@ -166,11 +167,11 @@ class Brein{
         if(v>a){a=v;best=z}
       }
       if(this.stop&&d>1)break;
-      if(best){beste=best;diepte=d}
+      if(best){beste=best;diepte=d;score=a}
       if(a>MAT-100)break;
       if(Date.now()>this.einde)break;
     }
-    return {zet:beste,diepte,knopen:this.knopen};
+    return {zet:beste,diepte,knopen:this.knopen,score};
   }
 }
-if(typeof module!=='undefined')module.exports={Positie,Brein,naam,vanNaam,evaluatie};
+if(typeof module!=='undefined')module.exports={Positie,Brein,naam,vanNaam,evaluatie,WAARDE};

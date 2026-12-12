@@ -1,22 +1,23 @@
 # Schaakcomputer
 
-Een schaakcomputer in de browser, volledig zelf geprogrammeerd in JavaScript, zonder schaakbibliotheek.
+Een schaakspel in de browser, volledig zelf geprogrammeerd in JavaScript, zonder schaakbibliotheek.
 
-## Spelen
+**Speel online: https://koendebelie.github.io/schaakcomputer/**
 
-Speel online: https://koendebelie.github.io/schaakcomputer/
+## Wat kan je doen?
 
-Of open `index.html` in je browser. Klik op een stuk en daarna op het veld waar het naartoe moet.
-
-- Niveaus: Makkelijk, Normaal, Moeilijk
-- Spelen met wit of zwart
-- Zet terugnemen, bord draaien, zettenlijst in Nederlandse notatie
+- **8 talen**: Nederlands, English, Français, Deutsch, Español, Italiano, Português, Türkçe
+- **Leren**: 8 lessen (pion, toren, loper, paard, dame, koning, rokade, schaakmat) en een oefenpartij met uitleg na elke zet
+- **Tegen de computer**: makkelijk (level 50), normaal (level 200) of moeilijk (level 400), met wit of zwart, zet terugnemen, bord draaien
+- **Multiplayer**: wachtrij met naam, level en taal; uitdagen, accepteren of weigeren; aftellen van 5 naar 0; chat tussen de 2 spelers; stoppen
+- **Level 1 tot 500**: je level stijgt door lessen af te ronden en partijen te winnen
 
 ## Hoe het werkt
 
-- **Regels**: alle stukken, rokade, en passant, promotie, schaak, schaakmat, pat en remise (50 zetten, 3x dezelfde stelling, te weinig materiaal).
-- **Bord**: 10x12-voorstelling ("mailbox").
-- **Brein**: alpha-beta zoeken met iterative deepening, quiescence search (slagen doorrekenen) en stuk-veldtabellen. Het brein draait in een Web Worker, zodat het bord niet bevriest.
+- `engine.js`: regels (rokade, en passant, promotie, schaak, mat, pat, remise) en het brein (alpha-beta zoeken, iterative deepening, quiescence search, stuk-veldtabellen)
+- `worker.js`: laat het brein rekenen zonder dat het bord bevriest
+- `talen.js`: alle teksten per taal
+- Multiplayer gebruikt een gratis openbare MQTT-testserver (`mqtt.min.js`, MIT-licentie). Andere spelers zien alleen je voornaam en de eerste letter van je achternaam. Deel geen privégegevens in de chat.
 
 ## Testen
 
